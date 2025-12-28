@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urban Basket - Complete Billing System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        
+        :root {
+            --color-primary: #1976D2; /* Deep Blue (Modern, Corporate) */
+            --color-secondary: #FFC107; /* Amber (Contrast/Warning) */
+            --color-success: #4CAF50; /* Green */
+            --color-danger: #D32F2F; /* Red */
+            --color-dark: #212121;
+            --color-light: #FAFAFA;
+            --font-family: 'Roboto', sans-serif;
+            --spacing: 20px;
+        }
+
+        body {
+            font-family: var(--font-family);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #app-container {
+            width: 100%;
+            max-width: 1200px;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            overflow: hidden;
+            margin: var(--spacing);
+        }
+
+        
+        .btn {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.2s, opacity 0.2s;
+            margin: 5px;
+        }
+
+        .btn-primary { background-color: var(--color-primary); color: white; }
+        .btn-success { background-color: var(--color-success); color: white; }
+        .btn-danger { background-color: var(--color-danger); color: white; }
+        .btn-warning { background-color: var(--color-secondary); color: var(--color-dark); }
+        .btn-secondary { background-color: #6c757d; color: white; }
+
+        .btn:hover:not(:disabled) { opacity: 0.9; }
+        .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        
+        input[type="text"], input[type="number"], select {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            width: 100%;
+            box-sizing: border-box;
+            margin-bottom: 10px;
+        }
+
+        
+        .view {
+            min-height: 80vh;
+            padding: var(--spacing);
+            background-size: cover;
+            background-position: center;
+            color: var(--color-dark);
+        }
+
+        
+        #homepage-view {
+            
+            background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhkdHyUkKSgtLTItMjU1ODdPNj0pXFxf/wAALCAFAAYABAHEAfp6Jc8kG0kE+Yg35F+52xJ/R2H92X/AL1v9XFpU17F9DqGj9I4h/dl/71v9XGjo/EP7sv/et/q4tKfVXsPoNQ0fGH92X/AL1v9XHno/EP7sv/AHrf6uLSlVew+g1DR8Yf3Zf+9b/VxydHxh/dl/71v9XFpW/VXsPoNQ0fGH92X/vW/wBXHJ0fGH92X/vW/wBXFpT6q9h9BqGl4w/uy/8Aet/q4l6LxcY/ul/3rf6uLSlPqew+g1DS8XGP7uv/et/q4pPS+LjH92X/vW/1cWlXUexfQdRo+MP7sv/AHrf6uLjk6PxcY/ul/3rf6uLSo9TqHsOo0vF/wC7L/3rf6uP/9k='); 
+            background-color: rgba(255, 255, 255, 0.9); 
+            background-blend-mode: lighten;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--color-dark);
+        }
+
+        
+        #price-list-view {
+            background-color: #E8F5E9; 
+            background-image: url("https://www.google.com/search?q=grocery+background+image&sca_esv=ea4088b713ffc869&biw=1536&bih=730&sxsrf=AE3TifM0fH5cphbgMGvKbN2OqYx3zIGBTQ%3A1764054992300&ei=0FclaeGKEv24seMP562WwQI&ved=0ahUKEwjhsrj54IyRAxV9XGwGHeeWJSgQ4dUDCBE&uact=5&oq=grocery+background+image&gs_lp=Egxnd3Mtd2l6LXNlcnAiGGdyb2NlcnkgYmFja2dyb3VuZCBpbWFnZUi1IVAAWIohcAB4AZABAJgBAKABAKoBALgBA8gBAPgBAZgCAKACAJgDAJIHAKAHALIHALgHAMIHAMgHAA&sclient=gws-wiz-serp#vhid=Yq2xhGs1oQsYFM&vssid=_TVglabmdOpuF4-EP15nO6Ak_52");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        
+        #billing-view {
+            background-color: #ECEFF1; 
+            background-image: url("https://www.google.com/search?q=bill+counter+background+image&sca_esv=ea4088b713ffc869&biw=1536&bih=730&sxsrf=AE3TifO_uulbjZLrGwK98RkhULqOFMZD-g%3A1764055183310&ei=j1gladjOErC84-EPqNC9oAU&ved=0ahUKEwiY0sLU4YyRAxUw3jgGHShoD1QQ4dUDCBE&uact=5&oq=bill+counter+background+image&gs_lp=Egxnd3Mtd2l6LXNlcnAiHWJpbGwgY291bnRlciBiYWNrZ3JvdW5kIGltYWdlMgYQABgWGB4yBhAAGBYYHjIGEAAYFhgeMgYQABgWGB4yBhAAGBYYHjIGEAAYFhgeMgYQABgWGB4yBhAAGBYYHjIGEAAYFhgeMgsQABiABBiGAxiKBUisEFDhA1iVEHABeAGQAQGYAZoDoAHDDqoBBzItMy4yLjG4AQPIAQD4AQGYAgKgAtECwgIKEAAYsAMY1gQYR5gDAIgGAZAGCJIHBTEuMy0xoAfPNrIHAzMtMbgHywLCBwUwLjEuMcgHBw&sclient=gws-wiz-serp#vhid=LUE0ADEsOOcRiM&vssid=_lVglaYjUCrWM4-EP5I-pyQs_68");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        
+        #history-view {
+            background-color: #FFFDE7; 
+            background-image: url("https://www.google.com/search?q=bill+receipt+history+background+image&sca_esv=ea4088b713ffc869&biw=1536&bih=730&sxsrf=AE3TifMBip_kx48k5Cgsj4YpOjmOSBUQEw%3A1764054986218&ei=ylclaaiIDaquwcsPxKGcmA0&ved=0ahUKEwiolcX24IyRAxUqV3ADHcQQB9MQ4dUDCBE&uact=5&oq=bill+receipt+history+background+image&gs_lp=Egxnd3Mtd2l6LXNlcnAiJWJpbGwgcmVjZWlwdCBoaXN0b3J5IGJhY2tncm91bmQgaW1hZ2UyChAhGKABGMMEGAoyChAhGKABGMMEGApIkiVQqRVYvCNwAXgAkAEAmAGtAqABqwyqAQUyLTUuMbgBA8gBAPgBAZgCAqAC_AHCAgsQABiABBiwAxiiBMICCBAAGLADGO8FmAMAiAYBkAYEkgcFMS4wLjGgB_IcsgcDMi0xuAf1AcIHAzItMsgHCw&sclient=gws-wiz-serp#imgrc=E1z6-siP9FXUfM&imgdii=3iVZTa0ZuGSTFM");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+       
+        #home-header {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 30px 40px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            margin-bottom: 40px;
+        }
+        #shop-name-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+        #home-header h1 {
+            font-size: 3.5em;
+            color: var(--color-primary);
+            margin: 0;
+            padding-left: 10px;
+        }
+        #home-header p {
+            font-size: 1.2em;
+            color: var(--color-dark);
+            font-style: italic;
+        }
+
+       
+        .logo {
+            width: 60px;
+            height: 60px;
+            background-color: var(--color-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            font-weight: 900;
+            color: var(--color-secondary);
+            border: 4px solid var(--color-secondary);
+        }
+
+        #home-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        #home-buttons .btn {
+            padding: 20px 30px;
+            font-size: 1.2em;
+            min-width: 250px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* -------------------------------------- */
+        /* Navigation (for sub-pages) */
+        /* -------------------------------------- */
+        #home-nav {
+            background-color: var(--color-primary);
+            padding: 10px;
+            display: none;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        #home-nav button {
+            background-color: var(--color-dark);
+            color: rgb(239, 232, 232);
+            margin: 0;
+            font-size: 0.9em;
+        }
+
+        /* -------------------------------------- */
+        /* Price List & Bill Table Styles */
+        /* -------------------------------------- */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing);
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--color-primary);
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        .data-table th, .data-table td {
+            padding: 12px;
+            border: 1px solid #eee;
+            text-align: left;
+        }
+        .data-table th {
+            background-color: var(--color-primary);
+            color: white;
+            font-weight: bold;
+        }
+        .data-table tr:nth-child(even) { background-color: var(--color-light); }
+
+        /* -------------------------------------- */
+        /* Billing Center Specifics */
+        /* -------------------------------------- */
+        #billing-summary .total-row {
+            color: var(--color-primary);
+        }
+        
+        /* -------------------------------------- */
+        /* Print Styles */
+        /* -------------------------------------- */
+        @media print {
+            .print-invoice-header::before {
+                content: "Urban Basket - Official Invoice";
+                display: block;
+                text-align: center;
+                font-size: 1.5em;
+                font-weight: bold;
+                margin-bottom: 10px;
+                color: black;
+            }
+        }
+
+        /* Additional CSS from previous implementation remains here, 
+           only crucial elements like colors and backgrounds were adjusted. */
+    </style>
+</head>
+<body>
+
+    <div id="app-container">
+        <div id="home-nav">
+            <button class="btn" onclick="showView('homepage-view')">🏠 Back to Home</button>
+        </div>
+
+        <div id="homepage-view" class="view">
+            <header id="home-header">
+                <div id="shop-name-container">
+                    <div class="logo">UB</div>
+                    <h1>Urban Basket</h1>
+                </div>
+                <p>"Shop smart, live better."</p>
+            </header>
+            <div id="home-buttons">
+                <button class="btn btn-primary" onclick="showView('price-list-view')">📝 Price List & Item Management</button>
+                <button class="btn btn-success" onclick="showView('billing-view')">💵 Create New Bill</button>
+                <button class="btn btn-warning" onclick="showView('history-view')">📜 Bill History</button>
+            </div>
+        </div>
+
+        <div id="price-list-view" class="view" style="display: none;">
+            <div class="page-header">
+                <h2>📝 Item Management</h2>
+                <button class="btn btn-primary" onclick="showAddItemModal()">➕ Add New Item</button>
+            </div>
+
+            <div id="add-edit-modal" style="display:none; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); margin-bottom: 20px;">
+                <h3><span id="modal-title">Add New Item</span></h3>
+                <input type="hidden" id="item-id-input">
+                <label>Item Name:</label>
+                <input type="text" id="modal-name-input" required>
+                <label>Price (₹):</label>
+                <input type="number" id="modal-price-input" min="0.01" step="0.01" required>
+                <button class="btn btn-success" onclick="saveItem()">💾 Save Item</button>
+                <button class="btn btn-secondary" onclick="document.getElementById('add-edit-modal').style.display='none'">❌ Cancel</button>
+            </div>
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th style="width: 10%;">ID</th>
+                        <th style="width: 45%;">Item Name</th>
+                        <th style="width: 25%; text-align: right;">Price (₹)</th>
+                        <th style="width: 20%;" class="action-col">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="price-list-body">
+                    </tbody>
+            </table>
+        </div>
+
+        <div id="billing-view" class="view" style="display: none;">
+            <div class="page-header">
+                <h2>💵 New Billing Session</h2>
+                <div id="billing-controls">
+                    <select id="item-selector">
+                        <option value="" disabled selected>Select an Item</option>
+                    </select>
+                    <input type="number" id="billing-qty" value="1" min="1" style="width: 80px;">
+                    <button class="btn btn-primary" onclick="addItemToBill()">➕ Add Item</button>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: var(--spacing);">
+                <div style="flex: 2;">
+                    <table class="data-table print-invoice-header">
+                        <thead>
+                            <tr>
+                                <th style="width: 40%;">Item</th>
+                                <th style="width: 15%; text-align: center;">Qty</th>
+                                <th style="width: 20%; text-align: right;">Price</th>
+                                <th style="width: 20%; text-align: right;">Total</th>
+                                <th style="width: 5%;" class="action-col"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="current-bill-body">
+                            </tbody>
+                    </table>
+                </div>
+
+                <div id="billing-summary" style="flex: 1; min-width: 300px; background-color: white; padding: var(--spacing); border-radius: 8px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);">
+                    <div style="font-size: 1.1em;">
+                        <span>Subtotal:</span> <span id="bill-subtotal-display">₹ 0.00</span>
+                    </div>
+                    <div>
+                        <span>GST (<input type="number" id="gst-rate-input" class="calc-input" value="18" min="0" max="100" onchange="calculateBillTotals()">%):</span> 
+                        <span id="bill-gst-display">₹ 0.00</span>
+                    </div>
+                    <div class="total-row">
+                        <span>Final Payable:</span> <span id="bill-final-total-display">₹ 0.00</span>
+                    </div>
+
+                    <div style="margin-top: 20px;">
+                        <button class="btn btn-success" onclick="saveAndPrintBill()" style="width: 100%;">🖨️ Print & Save Bill</button>
+                        <button class="btn btn-warning" onclick="clearCurrentBill()" style="width: 100%; margin-top: 10px;">🗑️ Clear Bill</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="history-view" class="view" style="display: none;">
+            <div class="page-header">
+                <h2>📜 Bill History</h2>
+                <button class="btn btn-danger" onclick="clearAllBills()">❌ Clear All History</button>
+            </div>
+
+            <ul id="bill-history-list">
+                </ul>
+        </div>
+    </div>
+
+    <script>
+        /* -------------------------------------- */
+        /* JAVASCRIPT: Data, Storage, and Logic */
+        /* -------------------------------------- */
+
+        // --- Data & Constants ---
+        const LOCAL_STORAGE_KEY_ITEMS = 'urbanBasketItems';
+        const LOCAL_STORAGE_KEY_BILLS = 'urbanBasketBills';
+        const DEFAULT_GST_RATE = 18;
+
+        let allItems = [];      
+        let currentBill = [];   
+        let nextItemId = 1;
+
+        // --- Initial Data Setup ---
+        const defaultItems = [
+            { id: nextItemId++, name: 'Milk (1L)', price: 60.00 }, { id: nextItemId++, name: 'Bread (Brown)', price: 40.00 },
+            { id: nextItemId++, name: 'Eggs (Dozen)', price: 75.00 }, { id: nextItemId++, name: 'Basmati Rice (1kg)', price: 120.00 },
+            { id: nextItemId++, name: 'Sugar (1kg)', price: 45.00 }, { id: nextItemId++, name: 'Tea Powder (250g)', price: 150.00 },
+            { id: nextItemId++, name: 'Coffee Powder (100g)', price: 180.00 }, { id: nextItemId++, name: 'Potatoes (1kg)', price: 30.00 },
+            { id: nextItemId++, name: 'Onions (1kg)', price: 40.00 }, { id: nextItemId++, name: 'Tomatoes (1kg)', price: 50.00 },
+            { id: nextItemId++, name: 'Apples (1kg)', price: 180.00 }, { id: nextItemId++, name: 'Bananas (Dozen)', price: 60.00 },
+            { id: nextItemId++, name: 'Wheat Flour (1kg)', price: 55.00 }, { id: nextItemId++, name: 'Salt (1kg)', price: 20.00 },
+            { id: nextItemId++, name: 'Cooking Oil (1L)', price: 160.00 }, { id: nextItemId++, name: 'Detergent Powder (1kg)', price: 90.00 },
+            { id: nextItemId++, name: 'Soap Bar', price: 35.00 }, { id: nextItemId++, name: 'Shampoo (200ml)', price: 220.00 },
+            { id: nextItemId++, name: 'Toothpaste', price: 80.00 }, { id: nextItemId++, name: 'Biscuits Pack', price: 30.00 },
+            { id: nextItemId++, name: 'Maggi Noodles', price: 15.00 }, { id: nextItemId++, name: 'Cheese Slice Pack', price: 110.00 },
+            { id: nextItemId++, name: 'Curd (500g)', price: 40.00 }, { id: nextItemId++, name: 'Rajma (500g)', price: 75.00 },
+            { id: nextItemId++, name: 'Turmeric Powder (100g)', price: 60.00 }, { id: nextItemId++, name: 'Chill Powder (100g)', price: 80.00 },
+            { id: nextItemId++, name: 'Garlic (250g)', price: 50.00 }, { id: nextItemId++, name: 'Ginger (250g)', price: 40.00 },
+            { id: nextItemId++, name: 'Green Chilli (250g)', price: 30.00 }, { id: nextItemId++, name: 'Water Bottle (1L)', price: 20.00 }
+        ];
+
+        // --- Utility Functions ---
+        const saveToLocalStorage = (key, data) => {
+            localStorage.setItem(key, JSON.stringify(data));
+        };
+
+        const loadFromLocalStorage = (key, defaultData = []) => {
+            const data = localStorage.getItem(key);
+            return data ? JSON.parse(data) : defaultData;
+        };
+
+        const initializeData = () => {
+            allItems = loadFromLocalStorage(LOCAL_STORAGE_KEY_ITEMS);
+            if (allItems.length === 0) {
+                allItems = defaultItems;
+                saveToLocalStorage(LOCAL_STORAGE_KEY_ITEMS, allItems);
+                nextItemId = defaultItems.length + 1;
+            } else {
+                const maxId = allItems.reduce((max, item) => Math.max(max, item.id), 0);
+                nextItemId = maxId + 1;
+            }
+        };
+
+        const formatCurrency = (amount) => {
+            return `₹ ${parseFloat(amount).toFixed(2)}`;
+        };
+
+        // --- View Management ---
+        const showView = (viewId) => {
+            document.querySelectorAll('.view').forEach(view => {
+                view.style.display = 'none';
+            });
+            document.getElementById(viewId).style.display = 'block';
+
+            document.getElementById('home-nav').style.display = (viewId === 'homepage-view') ? 'none' : 'block';
+
+            if (viewId === 'price-list-view') {
+                renderPriceList();
+            } else if (viewId === 'billing-view') {
+                populateItemSelector();
+                renderCurrentBill();
+            } else if (viewId === 'history-view') {
+                renderBillHistory();
+            }
+        };
+
+        // ----------------------------------------------------
+        // SECTION 2: Price List & Item Management (Logic)
+        // ----------------------------------------------------
+
+        const renderPriceList = () => {
+            const body = document.getElementById('price-list-body');
+            body.innerHTML = '';
+
+            if (allItems.length === 0) {
+                body.innerHTML = '<tr><td colspan="4" style="text-align: center; color: #6c757d;">No items in the Price List.</td></tr>';
+                return;
+            }
+
+            allItems.sort((a, b) => a.name.localeCompare(b.name)).forEach(item => {
+                const row = body.insertRow();
+                row.innerHTML = `
+                    <td>${item.id}</td>
+                    <td>${item.name}</td>
+                    <td style="text-align: right;">${formatCurrency(item.price)}</td>
+                    <td class="action-col">
+                        <button class="btn btn-warning btn-sm" onclick="showAddItemModal(${item.id})">✏️ Edit</button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteItem(${item.id})">🗑️ Delete</button>
+                    </td>
+                `;
+            });
+        };
+
+        const showAddItemModal = (id = null) => {
+            const modal = document.getElementById('add-edit-modal');
+            const title = document.getElementById('modal-title');
+            const idInput = document.getElementById('item-id-input');
+            const nameInput = document.getElementById('modal-name-input');
+            const priceInput = document.getElementById('modal-price-input');
+
+            if (id !== null) {
+                const item = allItems.find(i => i.id === id);
+                if (item) {
+                    title.textContent = `Edit Item: ${item.name}`;
+                    idInput.value = item.id;
+                    nameInput.value = item.name;
+                    priceInput.value = item.price.toFixed(2);
+                }
+            } else {
+                title.textContent = 'Add New Item';
+                idInput.value = '';
+                nameInput.value = '';
+                priceInput.value = '0.01';
+            }
+            modal.style.display = 'block';
+        };
+
+        const saveItem = () => {
+            const idInput = document.getElementById('item-id-input');
+            const nameInput = document.getElementById('modal-name-input');
+            const priceInput = document.getElementById('modal-price-input');
+
+            const id = idInput.value ? parseInt(idInput.value, 10) : null;
+            const name = nameInput.value.trim();
+            const price = parseFloat(priceInput.value);
+
+            if (!name || isNaN(price) || price <= 0) {
+                alert("Please enter a valid item name and a positive price.");
+                return;
+            }
+
+            if (id) {
+                const index = allItems.findIndex(i => i.id === id);
+                if (index !== -1) {
+                    allItems[index].name = name;
+                    allItems[index].price = price;
+                }
+            } else {
+                allItems.push({
+                    id: nextItemId++,
+                    name: name,
+                    price: price
+                });
+            }
+
+            saveToLocalStorage(LOCAL_STORAGE_KEY_ITEMS, allItems);
+            document.getElementById('add-edit-modal').style.display = 'none';
+            renderPriceList();
+            populateItemSelector(); 
+        };
+
+        const deleteItem = (id) => {
+            if (confirm("Are you sure you want to delete this item from the Price List?")) {
+                allItems = allItems.filter(item => item.id !== id);
+                saveToLocalStorage(LOCAL_STORAGE_KEY_ITEMS, allItems);
+                renderPriceList();
+                populateItemSelector(); 
+            }
+        };
+
+        // ----------------------------------------------------
+        // SECTION 3: Create New Bill (Billing Center Logic)
+        // ----------------------------------------------------
+
+        const populateItemSelector = () => {
+            const selector = document.getElementById('item-selector');
+            selector.innerHTML = '<option value="" disabled selected>Select an Item</option>';
+
+            allItems.sort((a, b) => a.name.localeCompare(b.name)).forEach(item => {
+                const option = document.createElement('option');
+                option.value = item.id;
+                option.textContent = `${item.name} (${formatCurrency(item.price)})`;
+                selector.appendChild(option);
+            });
+        };
+
+        const addItemToBill = () => {
+            const selector = document.getElementById('item-selector');
+            const qtyInput = document.getElementById('billing-qty');
+
+            const itemId = parseInt(selector.value, 10);
+            const quantity = parseInt(qtyInput.value, 10);
+
+            if (isNaN(itemId) || isNaN(quantity) || quantity <= 0) {
+                alert("Please select an item and enter a positive quantity.");
+                return;
+            }
+
+            const selectedItem = allItems.find(item => item.id === itemId);
+            if (!selectedItem) return;
+
+            const existingItemIndex = currentBill.findIndex(item => item.id === itemId);
+
+            if (existingItemIndex !== -1) {
+                currentBill[existingItemIndex].quantity += quantity;
+            } else {
+                currentBill.push({
+                    id: selectedItem.id,
+                    name: selectedItem.name,
+                    price: selectedItem.price,
+                    quantity: quantity
+                });
+            }
+
+            selector.value = '';
+            qtyInput.value = '1';
+
+            renderCurrentBill();
+        };
+
+        const deleteItemFromBill = (index) => {
+            currentBill.splice(index, 1);
+            renderCurrentBill();
+        };
+
+        const renderCurrentBill = () => {
+            const body = document.getElementById('current-bill-body');
+            body.innerHTML = '';
+
+            if (currentBill.length === 0) {
+                body.innerHTML = '<tr><td colspan="5" style="text-align: center; color: #6c757d;">Add items using the selector above.</td></tr>';
+                calculateBillTotals();
+                return;
+            }
+
+            currentBill.forEach((item, index) => {
+                const total = item.price * item.quantity;
+                const row = body.insertRow();
+                row.innerHTML = `
+                    <td>${item.name}</td>
+                    <td style="text-align: center;">${item.quantity}</td>
+                    <td style="text-align: right;">${formatCurrency(item.price)}</td>
+                    <td style="text-align: right;">${formatCurrency(total)}</td>
+                    <td class="action-col" style="text-align: center;">
+                        <button class="btn btn-danger btn-sm" onclick="deleteItemFromBill(${index})">X</button>
+                    </td>
+                `;
+            });
+
+            calculateBillTotals();
+        };
+
+        const calculateBillTotals = () => {
+            const gstRate = parseFloat(document.getElementById('gst-rate-input').value) / 100;
+            let subtotal = 0;
+
+            currentBill.forEach(item => {
+                subtotal += item.price * item.quantity;
+            });
+
+            const gstAmount = subtotal * gstRate;
+            const finalTotal = subtotal + gstAmount;
+            const finalTotalRounded = Math.round(finalTotal * 100) / 100;
+
+            document.getElementById('bill-subtotal-display').textContent = formatCurrency(subtotal);
+            document.getElementById('bill-gst-display').textContent = formatCurrency(gstAmount);
+            document.getElementById('bill-final-total-display').textContent = formatCurrency(finalTotal);
+
+            return { subtotal, gstAmount, finalTotal, gstRate: gstRate * 100 };
+        };
+
+        const clearCurrentBill = () => {
+            if (currentBill.length === 0 || confirm("Are you sure you want to clear the current bill?")) {
+                currentBill = [];
+                renderCurrentBill();
+                document.getElementById('gst-rate-input').value = DEFAULT_GST_RATE;
+            }
+        };
+
+        const saveAndPrintBill = () => {
+            if (currentBill.length === 0) {
+                alert("Cannot save or print an empty bill.");
+                return;
+            }
+
+            const totals = calculateBillTotals();
+            const bills = loadFromLocalStorage(LOCAL_STORAGE_KEY_BILLS);
+            const billId = bills.length > 0 ? bills[bills.length - 1].id + 1 : 1001;
+            const date = new Date().toLocaleString();
+
+            const newBill = {
+                id: billId,
+                date: date,
+                items: JSON.parse(JSON.stringify(currentBill)),
+                totals: totals
+            };
+
+            bills.push(newBill);
+            saveToLocalStorage(LOCAL_STORAGE_KEY_BILLS, bills);
+
+            window.print();
+
+            clearCurrentBill();
+            alert(`Bill #${billId} saved successfully!`);
+        };
+
+        // ----------------------------------------------------
+        // SECTION 4: Bill History (Logic)
+        // ----------------------------------------------------
+
+        const renderBillHistory = () => {
+            const list = document.getElementById('bill-history-list');
+            list.innerHTML = '';
+            const bills = loadFromLocalStorage(LOCAL_STORAGE_KEY_BILLS);
+
+            if (bills.length === 0) {
+                list.innerHTML = '<li style="justify-content: center; border-left: none;">No past bills found.</li>';
+                return;
+            }
+
+            bills.sort((a, b) => b.id - a.id).forEach(bill => {
+                const listItem = document.createElement('li');
+                listItem.innerHTML = `
+                    <span>
+                        <strong>Bill #${bill.id}</strong> - ${bill.date} 
+                        (Items: ${bill.items.length})
+                        <br>
+                        Total: <strong>${formatCurrency(bill.totals.finalTotal)}</strong>
+                    </span>
+                    <div class="history-actions">
+                        <button class="btn btn-primary btn-sm" onclick="viewBillDetails(${bill.id})">🔍 View/Print</button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteBill(${bill.id})">🗑️ Delete</button>
+                    </div>
+                `;
+                list.appendChild(listItem);
+            });
+        };
+
+        const viewBillDetails = (id) => {
+            const bills = loadFromLocalStorage(LOCAL_STORAGE_KEY_BILLS);
+            const bill = bills.find(b => b.id === id);
+
+            if (!bill) {
+                alert(`Bill #${id} not found.`);
+                return;
+            }
+
+            currentBill = bill.items;
+            document.getElementById('gst-rate-input').value = bill.totals.gstRate;
+
+            renderCurrentBill(); 
+            showView('billing-view'); 
+
+            window.print();
+
+            currentBill = [];
+            document.getElementById('gst-rate-input').value = DEFAULT_GST_RATE;
+        };
+
+        const deleteBill = (id) => {
+            if (confirm(`Are you sure you want to delete Bill #${id}? This action cannot be undone.`)) {
+                let bills = loadFromLocalStorage(LOCAL_STORAGE_KEY_BILLS);
+                bills = bills.filter(bill => bill.id !== id);
+                saveToLocalStorage(LOCAL_STORAGE_KEY_BILLS, bills);
+                renderBillHistory();
+            }
+        };
+
+        const clearAllBills = () => {
+            if (confirm("WARNING: Are you sure you want to clear ALL bill history? This action cannot be undone.")) {
+                saveToLocalStorage(LOCAL_STORAGE_KEY_BILLS, []);
+                renderBillHistory();
+                alert("Bill history cleared.");
+            }
+        };
+
+        // --- Initialization ---
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeData();
+            showView('homepage-view'); 
+        });
+    </script>
+</body>
+</html>
